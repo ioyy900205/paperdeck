@@ -1,0 +1,77 @@
+{
+  "id": "demo",
+  "status": "approved",
+  "schema": "editorial-p0/2",
+  "review_scope": "Template demo: source-grounded review of a SYNTHETIC paper written by the template author; not an independent human peer review",
+  "decision": "与参数量相当的 CRN-small 相比，平稳噪声下 PESQ 提高 0.24、SI-SDR 提高 0.82 dB；仍略逊于参数更多的 CRN-large。",
+  "question": "在共享编码器特征上同时估计有界的掩码更新和 sigmoid 门，由门逐个时频点决定采纳多少更新。",
+  "scope": "ToyBench 平稳噪声 · 对照参数量相当的 CRN-small",
+  "primary": {
+    "baseline": "CRN-small",
+    "model": "GateLite (ours)",
+    "relation": "same_parameter_budget_same_recipe",
+    "condition": "Table 1, ToyBench stationary split, PESQ / SI-SDR",
+    "page": 3,
+    "baseline_tokens": [
+      "Stationary CRN-small",
+      "2.71",
+      "16.20"
+    ],
+    "model_tokens": [
+      "Stationary GateLite (ours)",
+      "2.95",
+      "17.02"
+    ],
+    "metrics": [
+      [
+        "PESQ",
+        2.71,
+        2.95
+      ],
+      [
+        "SI-SDR",
+        16.2,
+        17.02
+      ]
+    ]
+  },
+  "close": {
+    "baseline": "CRN-large",
+    "model": "GateLite (ours)",
+    "relation": "stronger_baseline_with_more_parameters",
+    "condition": "Table 1, ToyBench stationary split",
+    "page": 3,
+    "baseline_tokens": [
+      "Stationary CRN-large",
+      "2.98"
+    ],
+    "model_tokens": [
+      "Stationary GateLite (ours)",
+      "2.95"
+    ]
+  },
+  "counter": {
+    "label": "Babble 噪声下 STOI 为 88.1%，低于参数量相当的 CRN-small 的 88.4%；参数更多的 CRN-large 在两种噪声下都更好。",
+    "page": 3,
+    "tokens": [
+      "88.1",
+      "88.4"
+    ]
+  },
+  "fairness": "主对照 CRN-small 与 GateLite 参数量几乎相同、训练配方相同，是公平的同预算对照；CRN-large 是更强但参数更多的参照。所有结果只有一个合成数据集、单次运行，没有方差。",
+  "causal": "Table 2 的逐项消融支持门在该设置下有贡献；但去掉门的变体参数也略少，且没有可视化门的取值，不能证明门学会了避开不可靠时频点；在真实录音上的效果未检验。",
+  "mechanism": [
+    [
+      "直觉｜不可靠的位置少改动",
+      "普通掩码估计在每个时频点都必须给出完整修改，即使那里的编码特征并不可靠；噪声主导的位置被改错，反而损伤语音。所以让模型同时判断这次修改该信多少。",
+      2,
+      "must commit to a full update in every time-frequency bin"
+    ],
+    [
+      "方案｜共享特征上的 sigmoid 门",
+      "带噪谱经卷积编码器得到特征 h；一个头输出有界的掩码更新 d（tanh），另一个头输出门 g（sigmoid）。增强谱等于带噪谱乘以（一加 g 乘 d）：g 接近零处保持原样，接近一处完整采纳更新。两个头共享编码器。",
+      2,
+      "a sigmoid gate decides how much of the mask update to trust in each time-frequency bin"
+    ]
+  ]
+}

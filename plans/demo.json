@@ -1,0 +1,310 @@
+{
+  "id": "demo",
+  "pdf": "../examples/demo/paper.pdf",
+  "source_pdf_sha256": "cd34e87c0683859e0db882c896a8c872b22410dd6d37a84bfd3c5c35786aa6e2",
+  "meta": {
+    "number": "DEMO-0001",
+    "venue": "PAPERDECK EXAMPLE",
+    "short_en": "GateLite",
+    "title": "GateLite: Lightweight Gated Masking for Low-Compute Speech Enhancement",
+    "authors": "Ada Example · Bo Placeholder  (synthetic paper, all numbers invented)",
+    "cite": "Example et al., synthetic PaperDeck demo"
+  },
+  "title_zh": "GateLite：面向低算力语音增强的轻量门控掩码",
+  "method_sentence": "在共享编码器特征上同时估计有界的掩码更新和 sigmoid 门，由门逐个时频点决定采纳多少更新。",
+  "conclusion_sentence": "与参数量相当的 CRN-small 相比，平稳噪声下 PESQ 提高 0.24、SI-SDR 提高 0.82 dB；仍略逊于参数更多的 CRN-large。",
+  "condition": "ToyBench 平稳噪声 · 对照参数量相当的 CRN-small",
+  "main_limitation": "仅在合成数据 ToyBench 上单次运行；未报告实时率与延迟；Babble 噪声下 STOI 略低于 CRN-small。",
+  "source_rows": [
+    {
+      "page": 1,
+      "line": "GateLite improves PESQ by 0.24 (2.71 to 2.95) and SI-SDR by 0.82 dB (16.20 to 17.02 dB) over the parameter-matched CRN-small baseline."
+    },
+    {
+      "page": 1,
+      "line": "It does not beat CRN-large, which has 1.85M parameters and reaches 2.98 PESQ."
+    },
+    {
+      "page": 2,
+      "line": "a sigmoid gate decides how much of the mask update to trust in each time-frequency bin"
+    },
+    {
+      "page": 2,
+      "line": "The gate and the mask share the same encoder features, so the gate adds only 0.01M parameters."
+    },
+    {
+      "page": 3,
+      "line": "Stationary Noisy - 1.97 91.5 8.45"
+    },
+    {
+      "page": 3,
+      "line": "Stationary CRN-small 0.47 2.71 93.1 16.20"
+    },
+    {
+      "page": 3,
+      "line": "Stationary CRN-large 1.85 2.98 93.9 17.35"
+    },
+    {
+      "page": 3,
+      "line": "Stationary GateLite (ours) 0.48 2.95 93.8 17.02"
+    },
+    {
+      "page": 3,
+      "line": "Babble Noisy - 1.62 84.0 3.10"
+    },
+    {
+      "page": 3,
+      "line": "Babble CRN-small 0.47 2.21 88.4 9.85"
+    },
+    {
+      "page": 3,
+      "line": "Babble CRN-large 1.85 2.47 89.9 11.02"
+    },
+    {
+      "page": 3,
+      "line": "Babble GateLite (ours) 0.48 2.30 88.1 10.41"
+    },
+    {
+      "page": 4,
+      "line": "GateLite (full) 0.48 2.95 17.02"
+    },
+    {
+      "page": 4,
+      "line": "w/o gate (mask only) 0.47 2.76 16.31"
+    },
+    {
+      "page": 4,
+      "line": "w/o tanh branch 0.47 2.88 16.70"
+    },
+    {
+      "page": 4,
+      "line": "Removing the gate costs 0.19 PESQ, which is the largest single drop in Table 2."
+    },
+    {
+      "page": 4,
+      "line": "All results are single runs; we report no confidence intervals. Real-time factor and latency were not measured."
+    }
+  ],
+  "metric_main": [
+    {
+      "name": "PESQ · 平稳噪声",
+      "base": 2.71,
+      "ours": 2.95,
+      "decimals": 2,
+      "better": "up",
+      "unit": "",
+      "page": 3,
+      "table": "Table 1",
+      "condition": "Stationary · CRN-small → GateLite",
+      "base_row": 5,
+      "ours_row": 7
+    },
+    {
+      "name": "SI-SDR · 平稳噪声",
+      "base": 16.2,
+      "ours": 17.02,
+      "decimals": 2,
+      "better": "up",
+      "unit": "dB",
+      "page": 3,
+      "table": "Table 1",
+      "condition": "Stationary · CRN-small → GateLite",
+      "base_row": 5,
+      "ours_row": 7
+    }
+  ],
+  "figures": [
+    {
+      "path": "../examples/demo/fig1.png",
+      "paper_page": 2,
+      "label": "Original Fig.1 · GateLite 总览，原图未改绘",
+      "clip": [
+        72.0,
+        146.0,
+        528.0,
+        316.0
+      ],
+      "dpi": 240,
+      "sha256": "28338fc45c844bd0cfffacabf2a8e8940e841458faa8f43ecfbd58126625b40b"
+    }
+  ],
+  "pages": {
+    "results": {
+      "title": "平稳噪声下胜过同参数量基线，Babble 下 STOI 略低",
+      "source": "Table 1 · PDF p.3",
+      "headers": [
+        "条件 · 模型",
+        "参数量 (M)",
+        "PESQ ↑",
+        "STOI (%) ↑",
+        "SI-SDR (dB) ↑"
+      ],
+      "col_ratios": [
+        0.34,
+        0.15,
+        0.15,
+        0.18,
+        0.18
+      ],
+      "rows": [
+        [
+          "平稳 · Noisy",
+          "—",
+          "1.97",
+          "91.5",
+          "8.45"
+        ],
+        [
+          "平稳 · CRN-small",
+          "0.47",
+          "2.71",
+          "93.1",
+          "16.20"
+        ],
+        [
+          "平稳 · CRN-large",
+          "1.85",
+          "2.98",
+          "93.9",
+          "17.35"
+        ],
+        [
+          "平稳 · GateLite（本文）",
+          "0.48",
+          "2.95",
+          "93.8",
+          "17.02"
+        ],
+        [
+          "Babble · Noisy",
+          "—",
+          "1.62",
+          "84.0",
+          "3.10"
+        ],
+        [
+          "Babble · CRN-small",
+          "0.47",
+          "2.21",
+          "88.4",
+          "9.85"
+        ],
+        [
+          "Babble · CRN-large",
+          "1.85",
+          "2.47",
+          "89.9",
+          "11.02"
+        ],
+        [
+          "Babble · GateLite（本文）",
+          "0.48",
+          "2.30",
+          "88.1",
+          "10.41"
+        ]
+      ],
+      "row_sources": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "highlight_rows": [
+        3,
+        7
+      ],
+      "note": "蓝色为本文方法。同参数量对照下两种噪声的 PESQ 都提高；但 Babble 噪声下 STOI 为 88.1%，低于 CRN-small 的 88.4%；参数更多的 CRN-large 在两种噪声下都更好。"
+    },
+    "mechanism": {
+      "title": "门控决定每个时频点采纳多少掩码更新",
+      "source": "Figure 1 · Eq.(1) · PDF p.2"
+    },
+    "judgment": {
+      "title": "门是该设置下的主要贡献，但证据只来自一个合成数据集",
+      "source": "Table 2 · Sec.4 · PDF p.4",
+      "evidence": "同设置消融：去掉门后 PESQ 从 2.95 降到 2.76，是表中最大的单项下降；去掉 tanh 分支降到 2.88。这支持门在该设置下有贡献，不足以说明门在真实录音上同样有效。",
+      "cost": "门只增加 0.01M 参数；论文未报告实时率、延迟和训练耗时。",
+      "research_takeaway": "研究判断：值得在真实噪声录音上复现，并补多次运行的方差与同参数量下的实时率，再决定能否替换现有小模型。"
+    }
+  },
+  "limits": [
+    "ToyBench 为合成数据，没有真实录音评测",
+    "所有结果为单次运行，无置信区间",
+    "未报告实时率与延迟，也没有可视化门的取值"
+  ],
+  "unreported": [
+    "real recordings",
+    "run-to-run variance / confidence intervals",
+    "real-time factor / latency",
+    "learned gate values"
+  ],
+  "numeric_evidence": [
+    {
+      "value": "2.95",
+      "source_row": 7
+    },
+    {
+      "value": "2.71",
+      "source_row": 5
+    },
+    {
+      "value": "2.98",
+      "source_row": 6
+    },
+    {
+      "value": "0.24",
+      "source_row": 0
+    },
+    {
+      "value": "0.82",
+      "source_row": 0
+    },
+    {
+      "value": "88.1",
+      "source_row": 11
+    },
+    {
+      "value": "88.4",
+      "source_row": 9
+    },
+    {
+      "value": "2.76",
+      "source_row": 13
+    },
+    {
+      "value": "2.88",
+      "source_row": 14
+    },
+    {
+      "value": "0.01",
+      "source_row": 3
+    }
+  ],
+  "speaker_notes": [
+    "先说明一下，这是一篇为了演示流程而虚构的示例论文，数字都是编出来的，但结构和真实论文一样。题目是 GateLite，面向低算力语音增强的轻量门控掩码。先说方法：在编码器特征上同时估计两样东西，一个是有界的掩码更新，一个是 sigmoid 门，门决定每个时频点要采纳多少更新。再说结论：对照是参数量几乎相同的 CRN-small，在平稳噪声下，PESQ 提高 0.24，SI-SDR 提高 0.82 dB，就是右边这两个数。需要警惕两点：一是参数更多的 CRN-large 仍然更好；二是在 Babble 噪声下，STOI 反而略低于 CRN-small。",
+    "这一页是论文主结果表的全部八行，上面四行是平稳噪声，下面四行是 Babble 噪声，蓝色是本文方法。请先看第二行和第四行：参数量几乎一样，CRN-small 的 PESQ 是 2.71，GateLite 是 2.95。再看第三行，CRN-large 参数多得多，PESQ 是 2.98，比本文略高，所以不能说本文是最好的模型，只能说在这个参数量下更好。最后看最后一行和倒数第三行：Babble 噪声下 GateLite 的 STOI 是 88.1，低于 CRN-small 的 88.4。这个反例写在页面下方，没有省略。",
+    "这一页左边是作者的原图，没有重画。先讲直觉：普通的掩码估计在每个时频点都要给出完整修改，哪怕那里的特征并不可靠，噪声主导的地方一改就可能把语音改坏。所以作者让模型多回答一个问题：这次修改值得信多少。再讲方案：带噪谱进入卷积编码器，得到特征以后分成两个头，一个输出掩码更新，一个输出门，门的值在零到一之间。门接近零的地方保持原样，接近一的地方完整采纳更新。两个头共享编码器，所以门几乎不增加参数。注意，这是作者的设计动机，论文没有可视化门的取值，所以门是否真的学会避开不可靠区域，目前只是解释，不是实验结论。",
+    "最后看这些证据能说明什么。表里是同一设置下的消融：去掉门，PESQ 从 2.95 降到 2.76，是表里最大的单项下降；去掉 tanh 分支降到 2.88。这能说明在这个合成数据集上，门是该设置下的主要贡献。说明不了的有三点：一是只有一个合成数据集，没有真实录音；二是所有结果都是单次运行，没有置信区间，零点几的差距可能在波动范围内；三是没有实时率和延迟数据，所以不能说它适合部署。我的判断是：这个思路值得在真实噪声录音上复现，同时补多次运行的方差和同参数量下的实时率，再决定要不要替换现有的小模型。"
+  ]
+}
